@@ -27,6 +27,4 @@ if(page.startsWith('guia-')){const bar=document.createElement('div');bar.classNa
 if(page==='revista'||page==='biblioteca'){document.querySelectorAll('main .grid .tile').forEach((c,i)=>{c.dataset.kicker=(page==='revista'?'GUIA / ':'ACERVO / ')+String(i+1).padStart(2,'0')})}
 })();
 
-;(()=>{const s=document.createElement('script');s.src='assets/experience.js';s.defer=true;document.head.append(s)})();
-
-;(()=>{const s=document.createElement('script');s.src='assets/institutional.js';s.onload=()=>{};document.head.append(s)})();
+;(()=>{const load=(url,next)=>{const s=document.createElement('script');s.src=url;s.onload=next;s.onerror=next;document.head.append(s)};load('assets/institutional.js',()=>load('assets/experience.js',()=>{}))})();
