@@ -106,11 +106,11 @@ const PDFTool = {
                     <div class="lg:col-span-3 form-section !p-4 flex flex-col bg-base-50 dark:bg-base-950 min-h-[500px]">
                         
                         <!-- Page Actions Bar -->
-                        <div class="flex justify-between items-center mb-4 pb-2 border-b border-base-200 dark:border-base-800">
+                        <div class="flex flex-wrap gap-3 justify-between items-center mb-4 pb-2 border-b border-base-200 dark:border-base-800">
                             <div class="flex gap-2 items-center">
                                 <button id="lab-act-selectall" class="text-[10px] font-semibold text-base-500 hover:text-base-900 dark:hover:text-white px-2 py-1">Selecionar Tudo</button>
                                 <span class="text-base-300">|</span>
-                                <span id="lab-sel-count" class="text-[10px] font-bold text-blue-500">0 selecionadas</span>
+                                <span id="lab-sel-count" role="status" class="text-[10px] font-bold text-blue-500">0 selecionadas</span>
                             </div>
                             <div class="flex gap-2">
                                 <button id="lab-act-rotate" class="p-1.5 bg-white dark:bg-base-900 border border-base-200 dark:border-base-800 rounded shadow-sm hover:border-base-400 disabled:opacity-30" disabled title="Girar Selecionadas"><i data-lucide="rotate-cw" class="w-4 h-4"></i></button>
@@ -228,8 +228,8 @@ const PDFTool = {
         const move=delta=>{const ps=this.state.pages;if(delta<0){for(let i=1;i<ps.length;i++){if(ps[i].selected&&!ps[i-1].selected)[ps[i],ps[i-1]]=[ps[i-1],ps[i]]}}else{for(let i=ps.length-2;i>=0;i--){if(ps[i].selected&&!ps[i+1].selected)[ps[i],ps[i+1]]=[ps[i+1],ps[i]]}}this.updateLabUI()};
         el('lab-act-prev').onclick=()=>move(-1);el('lab-act-next').onclick=()=>move(1);el('lab-act-preview').onclick=async()=>{const p=this.state.pages.find(p=>p.selected);if(!p)return ToastManager.show('Selecione uma página.','error');try{const doc=await PDFLib.PDFDocument.create(),source=this.state.files.find(f=>f.id===p.fileId).doc,[page]=await doc.copyPages(source,[p.originalIndex]);page.setRotation(PDFLib.degrees(page.getRotation().angle+p.rotation));doc.addPage(page);if(this.previewURL)URL.revokeObjectURL(this.previewURL);this.previewURL=URL.createObjectURL(new Blob([await doc.save()],{type:'application/pdf'}));const frame=el('lab-preview');frame.src=this.previewURL;frame.classList.remove('hidden')}catch(e){ToastManager.show('Falha ao gerar a prévia.','error')}};
         // Exports
-        el('lab-btn-export').addEventListener('click', () => this.exportLabPDF(this.state.pages));
-        el('lab-btn-export-sel').addEventListener('click', () => this.exportLabPDF(this.state.pages.filter(p => p.selected)));
+        el('lab-btn-export').addEventListener('click', () => this.exportLabPDF(this.state.pages,'lab-btn-export'));
+        el('lab-btn-export-sel').addEventListener('click', () => this.exportLabPDF(this.state.pages.filter(p => p.selected),'lab-btn-export-sel'));
     },
 
     updateLabUI() {
@@ -257,15 +257,15 @@ const PDFTool = {
                 const rotStyle = `transform: rotate(${p.rotation}deg);`;
                 
                 return `
-                    <div class="relative w-[100px] h-[141px] flex-shrink-0 cursor-pointer group select-none transition-transform hover:-translate-y-1" onclick="window.margemPdfTogglePage('${p.id}')">
+                    <button type="button" class="bc-pdf-page relative w-[100px] h-[141px] flex-shrink-0 cursor-pointer group select-none transition-transform hover:-translate-y-1" data-page-id="${p.id}" aria-pressed="${isSel}" aria-label="Página ${index+1}: ${escapeHTML(file.name)}" onclick="window.margemPdfTogglePage('${p.id}')">
                         <div class="absolute inset-0 bg-white dark:bg-base-900 border-2 rounded-lg flex flex-col items-center justify-center p-2 text-center shadow-sm transition-all overflow-hidden ${isSel ? 'border-blue-500 shadow-md ring-2 ring-blue-500/20' : 'border-base-200 dark:border-base-700'}" style="${rotStyle}">
                             <i data-lucide="file" class="w-6 h-6 text-base-300 mb-1"></i>
                             <span class="text-[9px] font-bold truncate w-full text-base-700 dark:text-base-300">${escapeHTML(file.name)}</span>
                             <span class="text-[9px] text-base-500">Pág ${p.originalIndex + 1}</span>
                         </div>
                         ${isSel ? `<div class="absolute -top-2 -right-2 bg-blue-500 text-white rounded-full p-0.5 shadow-sm z-10"><i data-lucide="check" class="w-3 h-3"></i></div>` : ''}
-                        <div class="absolute bottom-1 right-1 bg-black/50 text-white text-[8px] px-1 rounded z-10">${index + 1}</div>
-                    </div>
+                        <span class="absolute bottom-1 right-1 bg-black/50 text-white text-[8px] px-1 rounded z-10">${index + 1}</span>
+                    </button>
                 `;
             }).join('');
         }
@@ -273,7 +273,7 @@ const PDFTool = {
         // Window Helper for inline onclick
         window.margemPdfTogglePage = (id) => {
             const p = this.state.pages.find(pg => pg.id === id);
-            if(p) { p.selected = !p.selected; this.updateLabUI(); }
+            if(p) { p.selected = !p.selected; this.updateLabUI(); document.querySelector('[data-page-id="'+id+'"]')?.focus({preventScroll:true}); }
         };
 
         // 3. Update Buttons State
@@ -285,7 +285,7 @@ const PDFTool = {
         const actBtns = ['lab-act-rotate', 'lab-act-dup', 'lab-act-del','lab-act-prev','lab-act-next','lab-act-preview'];
         actBtns.forEach(id => el(id).disabled = selCount === 0);
 
-        el('lab-btn-export').innerHTML = `<i data-lucide="download" class="w-4 h-4"></i> Exportar Tudo (${total})`;
+        el('lab-btn-export').innerHTML = `<i data-lucide="download" class="w-4 h-4"></i> Exportar Tudo (${total} págs)`;
         el('lab-btn-export').disabled = total === 0;
 
         if (selCount > 0) {
@@ -300,9 +300,9 @@ const PDFTool = {
         window.lucide?.createIcons();
     },
 
-    async exportLabPDF(pagesArray) {
+    async exportLabPDF(pagesArray,buttonId) {
         if(pagesArray.length === 0) return;
-        const btnId = pagesArray.length === this.state.pages.length ? 'lab-btn-export' : 'lab-btn-export-sel';
+        const btnId = buttonId || (pagesArray.length === this.state.pages.length ? 'lab-btn-export' : 'lab-btn-export-sel');
         const btn = document.getElementById(btnId);
         const origHtml = btn.innerHTML;
         

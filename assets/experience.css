@@ -149,3 +149,8 @@ html[data-theme=dark],html.dark{--bc-stroke:#f5efe32b;--bc-surface:#242424;--bc-
 .bc-preview-note{font-size:13px;color:var(--muted)}
 @media(min-width:1024px){.bc-lab #qrstudio .bc-editor-preview,.bc-lab #imagem .bc-editor-preview{position:sticky;top:85px;max-height:calc(100vh - 110px);overflow:auto}.bc-portal[data-page=calendario] #config{max-height:calc(100vh - 135px)}}
 @media(max-width:640px){.bc-calendar-presets label{margin-left:0}.bc-lab .bc-qr-stage #qr-preview{padding:10px}}
+
+.bc-lab #lab-pages-grid .bc-pdf-page{background:transparent!important;border:0;padding:0;min-height:141px;position:relative}
+.bc-lab #lab-pages-grid .bc-pdf-page[aria-pressed=true]>div:first-child{border-color:#F34B26!important;box-shadow:0 0 0 3px #F34B2633!important}
+.bc-lab #lab-pages-grid .bc-pdf-page:focus-visible{outline:3px solid #F34B26;outline-offset:4px;border-radius:8px}
+.bc-lab [id^=lab-act-]{min-width:44px;min-height:44px}

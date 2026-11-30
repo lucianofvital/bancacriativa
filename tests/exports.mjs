@@ -47,9 +47,11 @@ await check('pdf-juntar',async()=>{
  await page.locator('#lab-input-pdf').setInputFiles([{name:'um.pdf',mimeType:'application/pdf',buffer:Buffer.from(await one.save())},{name:'dois.pdf',mimeType:'application/pdf',buffer:Buffer.from(await two.save())}]);
  await page.waitForFunction(()=>document.querySelector('#lab-btn-export')?.textContent.includes('3 págs'));
  await pdf('#lab-btn-export','unidos.pdf',3);
+ await page.locator('#lab-act-selectall').click();await pdf('#lab-btn-export-sel','selecionados.pdf',3);
 });
 await check('zine-projeto',async()=>{
  await go('lab-margemzine.html','#zine-export-json');await page.locator('#zine-title').fill('Zine de teste');
- const bytes=await download('#zine-export-json','projeto.zine');const data=JSON.parse(bytes.toString());assert.ok(JSON.stringify(data).includes('Zine de teste'));
+ const bytes=await download('#zine-export-json','projeto.zine');const data=JSON.parse(bytes.toString());assert.ok(JSON.stringify(data).includes('Zine de teste'));assert.ok(data.pages.length>0);
+ await pdf('#zine-export-pdf-seq','zine-sequencial.pdf',data.pages.length);if(data.pages.length===8)await pdf('#zine-export-pdf-folha','zine-dobravel.pdf',1);
 });
 await browser.close();if(failures.length)throw Error(failures.join('\n'));console.log('Todos os arquivos de teste foram exportados e verificados.');
