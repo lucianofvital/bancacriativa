@@ -36,12 +36,12 @@ const ToastManager = {
 const SharedUI = {
     layout(id, title, desc, mainContent, sideContent = null) {
         return `
-            <div class="max-w-6xl mx-auto px-6 py-12 animate-fade-in" id="${id}">
-                <div class="mb-10">
+            <div class="max-w-6xl mx-auto px-6 py-12 bc-workspace" id="${id}">
+                <div class="mb-10 bc-tool-heading">
                     <a href="ferramentas.html" class="inline-flex items-center text-sm font-medium text-base-500 hover:text-base-900 dark:hover:text-base-50 mb-6 transition-colors">
                         <i data-lucide="arrow-left" class="w-4 h-4 mr-2"></i> Explorar Ferramentas
                     </a>
-                    <h1 class="text-3xl font-bold mb-2">${title}</h1>
+                    <div class="bc-lab-kicker"><i data-lucide="layers" class="w-4 h-4"></i> Banca / Laboratório criativo</div><h1 class="text-3xl font-bold mb-2">${title}</h1>
                     <p class="text-base-500 text-sm max-w-xl">${desc}</p>
                 </div>
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
@@ -68,3 +68,9 @@ const toolsData = [
 // ==========================================
 // 1. QR STUDIO (Preservado)
 // ==========================================
+
+;document.addEventListener('DOMContentLoaded',()=>{
+  const page=location.pathname.split('/').pop(),title=document.querySelector('#app-view h1')?.textContent;
+  if(title&&/^lab-[a-z-]+\.html$/.test(page)){try{const history=JSON.parse(localStorage.getItem('banca-recent'))||[];localStorage.setItem('banca-recent',JSON.stringify([{url:page,title},...history.filter(x=>x.url!==page)].slice(0,6)))}catch{}}
+  const s=document.createElement('script');s.src='assets/experience.js';document.head.append(s);
+});
