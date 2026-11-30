@@ -1,141 +1,36 @@
-const QRStudio = {
-    render(container) {
-        const main = `
-            <div class="form-section space-y-6">
-                <div>
-                    <label class="block text-xs font-bold text-base-500 uppercase tracking-wider mb-2">Presets Rápidos</label>
-                    <div class="flex flex-wrap gap-2">
-                        <button class="qr-preset px-3 py-1.5 rounded-lg text-xs font-medium border border-base-200 dark:border-base-800 hover:bg-base-100 dark:hover:bg-base-800 transition-colors" data-preset="minimal">Minimal</button>
-                        <button class="qr-preset px-3 py-1.5 rounded-lg text-xs font-medium border border-base-200 dark:border-base-800 hover:bg-base-100 dark:hover:bg-base-800 transition-colors" data-preset="brand">Brand Soft</button>
-                        <button class="qr-preset px-3 py-1.5 rounded-lg text-xs font-medium border border-base-200 dark:border-base-800 hover:bg-base-100 dark:hover:bg-base-800 transition-colors" data-preset="neon">Neon</button>
-                        <button class="qr-preset px-3 py-1.5 rounded-lg text-xs font-medium border border-base-200 dark:border-base-800 hover:bg-base-100 dark:hover:bg-base-800 transition-colors" data-preset="dark">Dark Tech</button>
-                    </div>
-                </div>
-                <hr class="border-base-200 dark:border-base-800">
-                <div>
-                    <label class="block text-xs font-bold text-base-500 uppercase tracking-wider mb-2">Conteúdo</label>
-                    <select id="qr-type" class="input-premium mb-3">
-                        <option value="url">URL / Site</option>
-                        <option value="text">Texto Livre</option>
-                        <option value="wifi">Rede Wi-Fi</option>
-                        <option value="whatsapp">WhatsApp</option>
-                        <option value="email">E-mail</option>
-                        <option value="phone">Telefone</option>
-                    </select>
-                    <div id="qr-inputs-container" class="space-y-3"></div>
-                </div>
-                <hr class="border-base-200 dark:border-base-800">
-                <div>
-                    <label class="block text-xs font-bold text-base-500 uppercase tracking-wider mb-2">Estética e Cores</label>
-                    <div class="grid grid-cols-2 md:grid-cols-3 gap-4 mb-4">
-                        <div>
-                            <label class="block text-[10px] font-semibold text-base-500 mb-1">Cor Primária</label>
-                            <input type="color" id="qr-color-main" value="#000000" class="h-10 w-full rounded-lg cursor-pointer bg-transparent border border-base-200 dark:border-base-800 p-0.5">
-                        </div>
-                        <div>
-                            <label class="block text-[10px] font-semibold text-base-500 mb-1">Cor do Fundo</label>
-                            <input type="color" id="qr-color-bg" value="#ffffff" class="h-10 w-full rounded-lg cursor-pointer bg-transparent border border-base-200 dark:border-base-800 p-0.5">
-                        </div>
-                        <div class="col-span-2 md:col-span-1 flex items-center gap-2 mt-4 md:mt-0">
-                            <input type="checkbox" id="qr-use-gradient" class="w-4 h-4 rounded border-base-300">
-                            <label for="qr-use-gradient" class="text-xs font-medium">Usar Gradiente</label>
-                        </div>
-                    </div>
-                    <div id="qr-gradient-panel" class="hidden grid grid-cols-2 gap-4 mb-4 p-4 bg-base-50 dark:bg-base-900/50 rounded-xl border border-base-200 dark:border-base-800">
-                        <div>
-                            <label class="block text-[10px] font-semibold text-base-500 mb-1">Cor Secundária</label>
-                            <input type="color" id="qr-color-sec" value="#4f46e5" class="h-10 w-full rounded-lg cursor-pointer bg-transparent border border-base-200 dark:border-base-800 p-0.5">
-                        </div>
-                        <div>
-                            <label class="block text-[10px] font-semibold text-base-500 mb-1">Tipo Gradiente</label>
-                            <select id="qr-gradient-type" class="input-premium py-2">
-                                <option value="linear">Linear</option>
-                                <option value="radial">Radial</option>
-                            </select>
-                        </div>
-                    </div>
-                    <div class="grid grid-cols-2 gap-4">
-                        <div>
-                            <label class="block text-[10px] font-semibold text-base-500 mb-1">Padrão dos Pontos</label>
-                            <select id="qr-dots" class="input-premium py-2">
-                                <option value="square">Quadrados</option>
-                                <option value="dots" selected>Arredondados</option>
-                                <option value="rounded">Suave</option>
-                                <option value="classy">Elegante</option>
-                            </select>
-                        </div>
-                        <div>
-                            <label class="block text-[10px] font-semibold text-base-500 mb-1">Cantos (Olhos)</label>
-                            <select id="qr-corners" class="input-premium py-2">
-                                <option value="square">Quadrado</option>
-                                <option value="dot">Ponto</option>
-                                <option value="extra-rounded" selected>Arredondado</option>
-                            </select>
-                        </div>
-                    </div>
-                </div>
-                <hr class="border-base-200 dark:border-base-800">
-                <div>
-                    <label class="block text-xs font-bold text-base-500 uppercase tracking-wider mb-2">Logo & Margem</label>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <div>
-                            <label class="flex flex-col items-center justify-center h-20 w-full bg-base-50 dark:bg-base-900/50 border border-dashed border-base-300 dark:border-base-700 rounded-xl cursor-pointer hover:bg-base-100 dark:hover:bg-base-800 transition-colors">
-                                <i data-lucide="image-plus" class="w-5 h-5 mb-1 text-base-400"></i>
-                                <span class="text-[10px] font-medium text-base-500">Enviar Logo</span>
-                                <input type="file" id="qr-logo-input" accept="image/*" class="hidden">
-                            </label>
-                            <button id="qr-logo-remove" class="text-[10px] text-red-500 mt-1 hidden w-full text-center">Remover Logo</button>
-                        </div>
-                        <div class="space-y-4">
-                            <div>
-                                <label class="flex justify-between text-[10px] font-semibold text-base-500 mb-1"><span>Tamanho da Logo</span><span id="lbl-logo-size">0.4</span></label>
-                                <input type="range" id="qr-logo-size" min="0.1" max="0.6" step="0.1" value="0.4" class="w-full">
-                            </div>
-                            <div>
-                                <label class="flex justify-between text-[10px] font-semibold text-base-500 mb-1"><span>Margem Externa</span><span id="lbl-margin">10px</span></label>
-                                <input type="range" id="qr-margin" min="0" max="40" step="5" value="10" class="w-full">
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>`;
-        const side = `<div class="form-section flex flex-col items-center justify-center py-10 min-h-[380px] bg-white rounded-2xl relative border-2 border-transparent transition-colors" id="qr-canvas-wrapper"><div id="qr-canvas-container" class="transition-transform duration-300 hover:scale-105 origin-center"></div></div><div><label class="block text-[10px] font-semibold text-base-500 mb-1 text-center">Correção de Erros</label><select id="qr-error" class="input-premium py-2 text-center"><option value="L">Baixa (7%)</option><option value="M">Média (15%)</option><option value="Q" selected>Alta (25%)</option><option value="H">Máxima (30%)</option></select></div><div class="grid grid-cols-2 gap-3 mt-2"><button id="qr-copy" class="btn-secondary"><i data-lucide="copy"></i> Copiar Imagem</button><button id="qr-download-png" class="btn-primary"><i data-lucide="download"></i> Baixar PNG</button></div>`;
-        container.innerHTML = SharedUI.layout('qrstudio', 'QR Studio', 'Gerador offline premium.', main, side);
-    },
-    init() {
-        let qrCode = new QRCodeStyling({ width: 300, height: 300, margin: 10, type: "canvas" });
-        let currentLogoBase64 = null; let qrPayload = "https://margemlab.com";
-        const el = (id) => document.getElementById(id);
-        const typeSelect = el('qr-type'); const inputsContainer = el('qr-inputs-container');
-        const renderInputs = () => {
-            const type = typeSelect.value; let html = '';
-            if(type === 'url') html = `<input type="url" id="qri-1" class="input-premium dynamic-qr-trigger" placeholder="https://seudominio.com" value="https://margemlab.com">`;
-            else if(type === 'text') html = `<textarea id="qri-1" class="input-premium h-20 resize-none dynamic-qr-trigger" placeholder="Digite seu texto..."></textarea>`;
-            else if(type === 'wifi') html = `<input type="text" id="qri-1" class="input-premium mb-2 dynamic-qr-trigger" placeholder="SSID"><input type="password" id="qri-2" class="input-premium mb-2 dynamic-qr-trigger" placeholder="Senha"><select id="qri-3" class="input-premium dynamic-qr-trigger"><option value="WPA">WPA/WPA2</option></select>`;
-            else if(type === 'whatsapp') html = `<input type="tel" id="qri-1" class="input-premium mb-2 dynamic-qr-trigger" placeholder="DDI + Número"><input type="text" id="qri-2" class="input-premium dynamic-qr-trigger" placeholder="Mensagem">`;
-            inputsContainer.innerHTML = html; document.querySelectorAll('.dynamic-qr-trigger').forEach(inp => inp.addEventListener('input', triggerUpdate)); triggerUpdate();
-        };
-        const triggerUpdate = () => {
-            const type = typeSelect.value; const v1 = el('qri-1')?.value || ''; const v2 = el('qri-2')?.value || ''; const v3 = el('qri-3')?.value || '';
-            qrPayload = (type === 'url' || type === 'text') ? (v1 || ' ') : (type === 'whatsapp' ? `https://wa.me/${v1.replace(/\D/g,'')}` : ' ');
-            const mainColor = el('qr-color-main').value; const bgColor = el('qr-color-bg').value; const useGradient = el('qr-use-gradient').checked;
-            el('qr-gradient-panel').style.display = useGradient ? 'grid' : 'none';
-            const options = { data: qrPayload, margin: parseInt(el('qr-margin').value), qrOptions: { errorCorrectionLevel: el('qr-error').value }, backgroundOptions: { color: bgColor }, dotsOptions: { type: el('qr-dots').value, color: mainColor }, cornersSquareOptions: { type: el('qr-corners').value, color: mainColor }, cornersDotOptions: { type: 'dot', color: mainColor }, imageOptions: { crossOrigin: "anonymous", margin: 5, imageSize: parseFloat(el('qr-logo-size').value) } };
-            if(useGradient) options.dotsOptions.gradient = { type: el('qr-gradient-type').value, colorStops: [{ offset: 0, color: mainColor }, { offset: 1, color: el('qr-color-sec').value }] };
-            options.image = currentLogoBase64 ? currentLogoBase64 : null;
-            qrCode.update(options); el('qr-canvas-container').innerHTML = ''; qrCode.append(el('qr-canvas-container'));
-        };
-        typeSelect.addEventListener('change', renderInputs); ['qr-color-main', 'qr-color-bg', 'qr-use-gradient', 'qr-color-sec', 'qr-gradient-type', 'qr-dots', 'qr-corners', 'qr-logo-size', 'qr-margin', 'qr-error'].forEach(id => el(id).addEventListener('input', triggerUpdate));
-        el('qr-logo-input').addEventListener('change', (e) => { const reader = new FileReader(); reader.onload = (ev) => { currentLogoBase64 = ev.target.result; el('qr-logo-remove').classList.remove('hidden'); triggerUpdate(); }; if(e.target.files[0]) reader.readAsDataURL(e.target.files[0]); });
-        el('qr-logo-remove').addEventListener('click', () => { currentLogoBase64 = null; el('qr-logo-input').value = ''; el('qr-logo-remove').classList.add('hidden'); triggerUpdate(); });
-        document.querySelectorAll('.qr-preset').forEach(btn => btn.addEventListener('click', (e) => { const p = e.target.dataset.preset; if(p==='minimal') { el('qr-color-main').value='#000000'; el('qr-color-bg').value='#ffffff'; el('qr-use-gradient').checked=false; } if(p==='neon') { el('qr-color-main').value='#18181b'; el('qr-color-bg').value='#ecfeff'; el('qr-use-gradient').checked=true; el('qr-color-sec').value='#06b6d4'; el('qr-gradient-type').value='linear'; el('qr-dots').value='classy'; } triggerUpdate(); }));
-        el('qr-download-png').addEventListener('click', () => { qrCode.download({ extension: "png", name: "banca-qr" }); });
-        renderInputs();
-    }
+
+const QRStudio={
+ render(container){
+ const main='<div class="form-section space-y-4"><label>Tipo de QR<select id="qr-type" class="input-premium"><option value="url">URL</option><option value="text">Texto</option><option value="wifi">Wi-Fi</option><option value="wa">WhatsApp</option><option value="mail">E-mail</option><option value="tel">Telefone</option><option value="contact">Contato vCard</option><option value="pix">Pix copia e cola</option></select></label><div id="qr-fields"></div><div class="grid grid-cols-2 gap-3"><label>Cor principal<input type="color" id="qr-main" value="#171717"></label><label>Fundo<input type="color" id="qr-bg" value="#ffffff"></label><label><input type="checkbox" id="qr-grad"> Gradiente</label><label>Cor secundária<input type="color" id="qr-secondary" value="#f34b26"></label><label>Pontos<select id="qr-dots" class="input-premium"><option>square</option><option>rounded</option><option>dots</option><option>classy</option></select></label><label>Cantos<select id="qr-corners" class="input-premium"><option>square</option><option>dot</option><option>extra-rounded</option></select></label><label>Tamanho (px)<input id="qr-size" type="number" class="input-premium" min="300" max="2000" value="800"></label><label>Margem (%)<input id="qr-margin" type="number" class="input-premium" min="8" max="25" value="15"></label><label>Correção de erro<select id="qr-error" class="input-premium"><option>L</option><option>M</option><option>Q</option><option selected>H</option></select></label><label>Tamanho do logo (%)<input id="qr-logo-size" type="number" min="5" max="25" value="18" class="input-premium"></label></div><label>Logo opcional<input id="qr-logo" type="file" accept="image/png,image/jpeg,image/webp"></label><button id="qr-remove" class="btn-secondary">Remover logo</button><div class="flex flex-wrap gap-2"><button data-preset="plain" class="btn-secondary">Clássico</button><button data-preset="banca" class="btn-secondary">Banca</button><button data-preset="soft" class="btn-secondary">Suave</button></div><button id="qr-generate" class="btn-primary">Atualizar QR</button></div>';
+ const side='<div class="form-section"><div id="qr-preview" class="overflow-hidden bg-white rounded p-2" style="max-width:100%"></div><p id="qr-status" class="text-sm mt-3" role="status"></p><div class="flex flex-wrap gap-2 mt-3"><button id="qr-png" class="btn-primary">Baixar PNG</button><button id="qr-svg" class="btn-primary">Baixar SVG</button><button id="qr-copy" class="btn-secondary">Copiar imagem</button><button id="qr-test" class="btn-secondary">Testar leitura</button></div><p class="mt-3 text-sm">O teste digital não substitui a prova de impressão. O Pix apenas codifica um payload já emitido pelo banco; não gera cobrança.</p></div>';
+ container.innerHTML=SharedUI.layout('qrstudio','QR Studio','Crie, personalize, valide e exporte QR Codes no navegador.',main,side)
+ },
+ init(){
+ const $=id=>document.getElementById('qr-'+id),status=$('status'),f=$('fields');let logo=null,payload='',qr=null;
+ const input=(id,label,type='text',value='')=>'<label class="block">'+label+'<input type="'+type+'" id="qri-'+id+'" value="'+value+'" class="input-premium mb-2"></label>';
+ function fields(){const t=$('type').value;f.innerHTML=({url:input(1,'Endereço','url','https://lucianofvital.github.io/bancacriativa/'),text:'<label>Texto<textarea id="qri-1" class="input-premium"></textarea></label>',wifi:input(1,'Nome da rede')+input(2,'Senha','password')+'<label>Segurança<select id="qri-3" class="input-premium"><option>WPA</option><option>WEP</option><option value="nopass">Sem senha</option></select></label>',wa:input(1,'DDI + telefone','tel')+input(2,'Mensagem'),mail:input(1,'E-mail','email')+input(2,'Assunto')+input(3,'Mensagem'),tel:input(1,'Telefone','tel'),contact:input(1,'Nome')+input(2,'Telefone','tel')+input(3,'E-mail','email'),pix:'<label>Código Pix copia e cola<textarea id="qri-1" class="input-premium"></textarea></label>'})[t];status.textContent='Preencha e clique em Atualizar QR.';qr=null;$('preview').replaceChildren()}
+ function generate(){try{
+ const v=i=>document.getElementById('qri-'+i)?.value||'',a=v(1),b=v(2),c=v(3),t=$('type').value,esc=s=>s.replace(/[\\;,:"]/g,'\\$&').replace(/\r?\n/g,'\\n');
+ if(!a.trim())throw Error('Preencha o conteúdo.');
+ if(t==='url'&&!/^https?:\/\//i.test(a))throw Error('Informe uma URL http ou https.');
+ if(t==='pix'&&!/^000201/.test(a.trim()))throw Error('Cole um código Pix válido fornecido pelo banco.');
+ payload=({url:a,text:a,wifi:'WIFI:T:'+c+';S:'+esc(a)+';P:'+esc(b)+';;',wa:'https://wa.me/'+a.replace(/\D/g,'')+(b?'?text='+encodeURIComponent(b):''),mail:'mailto:'+a+'?subject='+encodeURIComponent(b)+'&body='+encodeURIComponent(c),tel:'tel:'+a.replace(/[^+0-9]/g,''),contact:'BEGIN:VCARD\nVERSION:3.0\nFN:'+esc(a)+'\nTEL:'+esc(b)+'\nEMAIL:'+esc(c)+'\nEND:VCARD',pix:a.trim()})[t];
+ if(t==='wa'&&a.replace(/\D/g,'').length<10)throw Error('Informe DDI e número.');
+ if(payload.length>2000)throw Error('Conteúdo muito longo. Reduza o texto.');
+ const num=(k,min,max)=>{const n=Number($(k).value);if(!Number.isFinite(n)||n<min||n>max)throw Error('Valor inválido: '+k);return n};
+ const size=num('size',300,2000),dots={type:$('dots').value,color:$('main').value};
+ if($('grad').checked)dots.gradient={type:'linear',colorStops:[{offset:0,color:$('main').value},{offset:1,color:$('secondary').value}]};
+ qr=new QRCodeStyling({width:size,height:size,type:'canvas',data:payload,margin:Math.round(size*num('margin',8,25)/100),qrOptions:{errorCorrectionLevel:$('error').value},dotsOptions:dots,cornersSquareOptions:{type:$('corners').value,color:$('main').value},backgroundOptions:{color:$('bg').value},image:logo||undefined,imageOptions:{imageSize:num('logo-size',5,25)/100,margin:5}});
+ $('preview').replaceChildren();qr.append($('preview'));const canvas=$('preview').querySelector('canvas');if(canvas)canvas.style.cssText='max-width:100%;height:auto;display:block;margin:auto';status.textContent='QR gerado. Teste a leitura antes de exportar.';return true
+ }catch(e){qr=null;$('preview').replaceChildren();status.textContent=e.message;return false}}
+ $('type').onchange=fields;$('generate').onclick=generate;
+ $('logo').onchange=async e=>{const file=e.target.files[0];if(!file)return;if(file.size>5*1024*1024){status.textContent='Limite de 5 MB.';return}try{const im=await createImageBitmap(file),c=document.createElement('canvas'),scale=Math.min(1,400/Math.max(im.width,im.height));c.width=Math.max(1,Math.round(im.width*scale));c.height=Math.max(1,Math.round(im.height*scale));c.getContext('2d').drawImage(im,0,0,c.width,c.height);im.close();logo=c.toDataURL('image/png');generate()}catch(e){status.textContent='Imagem inválida.'}};
+ $('remove').onclick=()=>{logo=null;$('logo').value='';generate()};
+ document.querySelectorAll('[data-preset]').forEach(b=>b.onclick=()=>{const p=b.dataset.preset;$('main').value='#171717';$('bg').value=p==='banca'?'#F5EFE3':'#ffffff';$('dots').value=p==='soft'?'rounded':'square';$('corners').value=p==='soft'?'extra-rounded':'square';$('grad').checked=false;generate()});
+ for(const ext of ['png','svg'])$(ext).onclick=()=>{if(generate())qr.download({extension:ext,name:'banca-qr'})};
+ $('copy').onclick=async()=>{try{if(!generate())return;const blob=await qr.getRawData('png');await navigator.clipboard.write([new ClipboardItem({'image/png':blob})]);status.textContent='Imagem copiada.'}catch(e){status.textContent='Cópia indisponível. Baixe PNG.'}};
+ $('test').onclick=async()=>{try{if(!generate())return;if(!window.jsQR)throw Error('Leitor indisponível. Teste com a câmera do celular.');const expected=payload,im=await createImageBitmap(await qr.getRawData('png')),c=document.createElement('canvas');c.width=im.width;c.height=im.height;const ctx=c.getContext('2d');ctx.drawImage(im,0,0);im.close();const data=ctx.getImageData(0,0,c.width,c.height),found=jsQR(data.data,data.width,data.height);status.textContent=found?.data===expected?'Leitura digital confirmada. Faça também uma prova física.':'Leitura não confirmada. Aumente o contraste, a margem ou reduza o logo.'}catch(e){status.textContent=e.message}};
+ fields();generate()
+ }
 };
-
-// ==========================================
-// 2. MARGEM ZINE (Corrigido)
-// ==========================================
-
-document.addEventListener('DOMContentLoaded',()=>{try{ThemeManager.init();QRStudio.render(document.getElementById('app-view'));QRStudio.init();window.lucide?.createIcons()}catch(e){console.error(e);document.getElementById('app-view').textContent='Não foi possível iniciar a ferramenta. Recarregue a página e confira sua conexão.'}});
+document.addEventListener('DOMContentLoaded',()=>{try{ThemeManager.init();QRStudio.render(document.getElementById('app-view'));QRStudio.init();window.lucide?.createIcons()}catch(e){console.error(e);document.getElementById('app-view').textContent='Não foi possível iniciar o QR Studio. Confira a conexão.'}});
