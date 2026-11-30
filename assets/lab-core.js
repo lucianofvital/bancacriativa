@@ -74,3 +74,5 @@ const toolsData = [
   if(title&&/^lab-[a-z-]+\.html$/.test(page)){try{const history=JSON.parse(localStorage.getItem('banca-recent'))||[];localStorage.setItem('banca-recent',JSON.stringify([{url:page,title},...history.filter(x=>x.url!==page)].slice(0,6)))}catch{}}
   const s=document.createElement('script');s.src='assets/experience.js';document.head.append(s);
 });
+
+;document.addEventListener('DOMContentLoaded',()=>{const s=document.createElement('script');s.src='assets/institutional.js';document.head.append(s)});
