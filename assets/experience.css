@@ -116,3 +116,16 @@ html[data-theme=dark],html.dark{--bc-stroke:#f5efe32b;--bc-surface:#242424;--bc-
 .bc-portfolio-filter button[aria-pressed=true]{background:#F34B26;color:#171717;border-color:#F34B26}
 .bc-portal .ed-intro>.bc-photo{max-height:300px;aspect-ratio:3/1;margin-top:24px}
 .bc-portal .bc-cookie-dialog input[type=checkbox]{display:inline-block}
+
+.bc-portal #catalog-tools .tool-card{border:1px solid var(--line)!important;border-radius:10px;min-height:230px;transition:transform .22s,box-shadow .22s}
+.bc-portal #catalog-tools .tool-card:hover{transform:translateY(-3px);box-shadow:0 10px 25px #17171715}
+.bc-portal #catalog-tools .tool-mark{width:52px;height:52px;display:grid;place-items:center;background:var(--soft);color:var(--accent-text);border-radius:10px;padding:0}
+.bc-portal #catalog-tools .tool-mark .bc-icon{width:28px;height:28px;stroke-width:1.6}
+.bc-portal #catalog-tools .tool-card>a{width:100%;justify-content:space-between}
+.bc-portal #catalog-tools .favorite{width:44px;height:44px;display:grid;place-items:center;font-size:0!important;background:transparent;color:var(--accent-text);border:1px solid var(--line);padding:0;min-height:44px}
+.bc-portal #catalog-tools .favorite::before{content:'';width:23px;height:23px;background:currentColor;mask:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2-5.5-3-5.5 3 1-6.2L3 9.6l6.2-.9z' stroke='black' stroke-width='1.8' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E")}
+.bc-portal #catalog-tools .favorite[aria-pressed=true]::before{background:#F34B26;mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2-5.5-3-5.5 3 1-6.2L3 9.6l6.2-.9z' fill='black'/%3E%3C/svg%3E")}
+.bc-portal .tool-shortcuts a{border-radius:8px;min-height:64px;justify-content:flex-start}
+.bc-portal .tool-shortcuts a>span{display:grid;place-items:center;width:36px;height:36px;background:var(--soft);border-radius:6px;flex:none;color:var(--accent-text)}
+.bc-portal .tool-shortcuts a>.bc-icon:last-child{margin-left:auto}
+.bc-portal #catalog-tools .filter-chips button{border-radius:30px;min-height:44px}
