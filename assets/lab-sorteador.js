@@ -1,0 +1,13 @@
+const Sorteador = {
+    render(container) { container.innerHTML = SharedUI.layout('sorteador', 'Motor de Sorteio', 'Decisões justas.', `<div class="form-section"><textarea id="sort-input" class="input-premium h-64 resize-none mb-4 font-mono text-sm" placeholder="João\nMaria\nJosé..."></textarea><div class="flex gap-4"><button id="sort-btn" class="btn-primary w-2/3 py-4 text-base"><i data-lucide="shuffle"></i> Sortear Um Item</button><button id="sort-clear" class="btn-secondary w-1/3"><i data-lucide="trash-2"></i> Limpar</button></div></div>`, `<div class="form-section flex flex-col items-center justify-center min-h-[300px] bg-base-900 text-white relative overflow-hidden"><h3 class="text-xs font-bold uppercase tracking-widest mb-6 opacity-60">O Sorteado É</h3><div id="sort-result" class="text-4xl md:text-5xl font-extrabold text-center px-4 break-words w-full text-transparent bg-clip-text bg-gradient-to-br from-white to-base-400">?</div></div>`); },
+    init() {
+        document.getElementById('sort-clear').addEventListener('click', () => { document.getElementById('sort-input').value = ''; document.getElementById('sort-result').innerText = '?'; document.getElementById('sort-result').classList.replace('text-green-400', 'from-white'); });
+        document.getElementById('sort-btn').addEventListener('click', () => { let items = document.getElementById('sort-input').value.split('\n').map(i => i.trim()).filter(i => i); if(items.length < 2) return ToastManager.show('Insira pelo menos 2 opções.', 'error'); const resultEl = document.getElementById('sort-result'); resultEl.classList.remove('text-green-400'); resultEl.classList.add('from-white'); let ticks = 0; const interval = setInterval(() => { resultEl.innerText = items[Math.floor(Math.random() * items.length)]; ticks++; if(ticks > 20) { clearInterval(interval); resultEl.innerText = items[Math.floor(Math.random() * items.length)]; resultEl.classList.remove('from-white'); resultEl.classList.add('text-green-400'); gsap.fromTo(resultEl, {scale: 0.8, opacity: 0.5}, {scale: 1, opacity: 1, duration: 0.4, ease: 'back.out(2)'}); } }, 60); });
+    }
+};
+
+// ==========================================
+// VIEWS & ROUTER ATUALIZADO
+// ==========================================
+
+document.addEventListener('DOMContentLoaded',()=>{try{ThemeManager.init();Sorteador.render(document.getElementById('app-view'));Sorteador.init();window.lucide?.createIcons()}catch(e){console.error(e);document.getElementById('app-view').textContent='Não foi possível iniciar a ferramenta. Recarregue a página e confira sua conexão.'}});
