@@ -8,5 +8,13 @@
   "background_color": "#F5EFE3",
   "theme_color": "#171717",
   "lang": "pt-BR",
-  "description": "Estúdio, ferramentas, revista e biblioteca."
+  "description": "Estúdio, ferramentas, revista e biblioteca.",
+  "icons": [
+    {
+      "src": "assets/banca-logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
 }
