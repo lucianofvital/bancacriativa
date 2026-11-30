@@ -1,0 +1,4 @@
+# Para uso na raiz do host ou futuro domínio próprio.
+User-agent: *
+Allow: /
+Sitemap: https://lucianofvital.github.io/bancacriativa/sitemap.xml
