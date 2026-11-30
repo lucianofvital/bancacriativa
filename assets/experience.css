@@ -129,3 +129,23 @@ html[data-theme=dark],html.dark{--bc-stroke:#f5efe32b;--bc-surface:#242424;--bc-
 .bc-portal .tool-shortcuts a>span{display:grid;place-items:center;width:36px;height:36px;background:var(--soft);border-radius:6px;flex:none;color:var(--accent-text)}
 .bc-portal .tool-shortcuts a>.bc-icon:last-child{margin-left:auto}
 .bc-portal #catalog-tools .filter-chips button{border-radius:30px;min-height:44px}
+
+/* Product workspaces. Controls and output are deliberately separate. */
+.bc-lab .bc-editor-grid{align-items:start;gap:clamp(16px,3vw,38px)}
+.bc-lab .bc-editor-controls,.bc-lab .bc-editor-preview{min-width:0}
+.bc-lab .bc-editor-preview .form-section{min-width:0}
+.bc-lab .bc-panel-title{padding:0 0 12px;border-bottom:1px solid var(--bc-stroke);display:grid;gap:5px;margin:0 0 12px}
+.bc-lab .bc-panel-title span{font-size:10px;text-transform:uppercase;letter-spacing:.12em;font-weight:800;color:inherit;opacity:.8}
+.bc-lab .bc-panel-title strong{font-size:21px;line-height:1.15;letter-spacing:-.045em}
+.bc-lab .bc-qr-stage #qr-preview{background:repeating-conic-gradient(#efede8 0 25%,#fff 0 50%) 0 0/16px 16px!important;min-height:190px;display:grid;place-items:center;padding:20px}
+.bc-lab .bc-qr-stage #qr-preview canvas{max-width:100%;height:auto}
+.bc-lab .bc-editor-status,.bc-portal .bc-editor-status{min-height:44px;padding:12px;border-left:3px solid #F34B26;background:var(--soft,var(--bc-surface));font-size:13px;line-height:1.5}
+.bc-portal .bc-calendar-presets{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:16px;margin:20px 0;background:var(--surface);border:1px solid var(--line);border-radius:9px}
+.bc-calendar-presets>div{display:flex;flex-wrap:wrap;gap:8px}
+.bc-portal .bc-calendar-presets button{background:transparent!important;color:inherit!important;border:1px solid var(--line);padding:10px 13px;min-height:44px}
+.bc-portal .bc-calendar-presets button[aria-pressed=true]{background:#F34B26!important;color:#171717!important}
+.bc-calendar-presets label{display:flex;gap:8px;align-items:center;margin-left:auto;font-size:13px}
+.bc-calendar-presets label input{margin:0;accent-color:#F34B26}
+.bc-preview-note{font-size:13px;color:var(--muted)}
+@media(min-width:1024px){.bc-lab #qrstudio .bc-editor-preview,.bc-lab #imagem .bc-editor-preview{position:sticky;top:85px;max-height:calc(100vh - 110px);overflow:auto}.bc-portal[data-page=calendario] #config{max-height:calc(100vh - 135px)}}
+@media(max-width:640px){.bc-calendar-presets label{margin-left:0}.bc-lab .bc-qr-stage #qr-preview{padding:10px}}

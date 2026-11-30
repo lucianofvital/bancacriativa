@@ -44,9 +44,9 @@ const SharedUI = {
                     <div class="bc-lab-kicker"><i data-lucide="layers" class="w-4 h-4"></i> Banca / Laboratório criativo</div><h1 class="text-3xl font-bold mb-2">${title}</h1>
                     <p class="text-base-500 text-sm max-w-xl">${desc}</p>
                 </div>
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
-                    <div class="lg:col-span-${sideContent ? '7' : '12'} space-y-6">${mainContent}</div>
-                    ${sideContent ? `<div class="lg:col-span-5 flex flex-col gap-6">${sideContent}</div>` : ''}
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 bc-editor-grid">
+                    <div class="lg:col-span-${sideContent ? '7' : '12'} space-y-6 bc-editor-controls">${mainContent}</div>
+                    ${sideContent ? `<div class="lg:col-span-5 flex flex-col gap-6 bc-editor-preview">${sideContent}</div>` : ''}
                 </div>
             </div>
         `;
