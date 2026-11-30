@@ -144,3 +144,11 @@ footer{font-size:13px;border-color:var(--line);padding:28px var(--space)}
 @media(prefers-reduced-motion:no-preference){.art-sheet{animation:sheet-in .55s var(--ease) both}.art-ticket{animation:ticket-in .6s .12s var(--ease) both}@keyframes sheet-in{from{transform:translateY(20px) rotate(-10deg);opacity:.4}to{transform:rotate(-5deg);opacity:1}}@keyframes ticket-in{from{transform:translateX(25px) rotate(13deg);opacity:.2}to{transform:rotate(8deg);opacity:1}}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 @media print{header,footer,.command,.read-progress{display:none!important}}
+
+@font-face{font-family:'Banca Display';src:url('./fonts/barlow-condensed-800.woff2') format('woff2');font-style:normal;font-weight:800;font-display:swap}
+:root{--display:'Banca Display','Arial Narrow',Impact,sans-serif}
+.bc-portal h1,.bc-portal h2{font-family:var(--display);font-weight:800}
+.bc-portal .hero.editorial h1{font-size:clamp(52px,8vw,112px);line-height:.91;max-width:11.5ch;letter-spacing:-.025em;overflow-wrap:normal}
+.bc-portal .hero.editorial{min-height:min(680px,80vh);padding-block:clamp(40px,6vw,84px)}
+.bc-portal .hero.editorial .hero-actions{margin-top:25px}
+@media(max-width:600px){.bc-portal .hero.editorial h1{font-size:clamp(50px,13vw,76px);max-width:12ch}.bc-portal .hero.editorial{min-height:auto}}
