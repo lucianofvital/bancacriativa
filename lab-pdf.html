@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>Manipulador de PDF | Banca Criativa</title>
+    <meta name="description" content="Manipulador de PDF: ferramenta gratuita de documentos da Banca Criativa.">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Bibliotecas Open Source Client-Side -->
+    <script src="https://unpkg.com/lucide@0.468.0"></script>
+    <script src="https://cdn.jsdelivr.net/npm/qr-code-styling@1.6.0/lib/qr-code-styling.js"></script>
+    <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['"Inter"', 'system-ui', 'sans-serif'] },
+                    colors: {
+                        base: { 50: '#F5EFE3', 100: '#f4f4f5', 200: '#e4e4e7', 300: '#d4d4d8', 400: '#a1a1aa', 500: '#71717a', 600: '#52525b', 700: '#3f3f46', 800: '#27272a', 900: '#18181b', 950: '#171717' },
+                    },
+                    animation: { 'fade-in': 'fadeIn 0.3s ease-out' },
+                    keyframes: { fadeIn: { '0%': { opacity: '0', transform: 'translateY(10px)' }, '100%': { opacity: '1', transform: 'translateY(0)' } } }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="assets/lab.css">
+    <style type="text/tailwindcss">
+        body { -webkit-font-smoothing: antialiased; }
+        .input-premium {
+            width: 100%; padding: 0.75rem 1rem; border-radius: 0.75rem; font-size: 0.875rem;
+            background-color: theme('colors.white'); border: 1px solid theme('colors.base.200');
+            transition: all 0.2s; outline: none;
+        }
+        .dark .input-premium {
+            background-color: theme('colors.base.900'); border-color: theme('colors.base.800'); color: theme('colors.white');
+        }
+        .input-premium:focus { border-color: theme('colors.base.900'); box-shadow: 0 0 0 2px theme('colors.base.900' / 10%); }
+        .dark .input-premium:focus { border-color: theme('colors.white'); box-shadow: 0 0 0 2px theme('colors.white' / 10%); }
+        .btn-primary {
+            display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+            padding: 0.75rem 1.5rem; border-radius: 0.75rem; font-weight: 600; font-size: 0.875rem;
+            background-color: theme('colors.base.900'); color: theme('colors.white'); transition: all 0.2s; cursor: pointer;
+        }
+        .dark .btn-primary { background-color: theme('colors.white'); color: theme('colors.base.900'); }
+        .btn-primary:hover { transform: translateY(-1px); opacity: 0.9; }
+        .btn-primary:active { transform: translateY(0); }
+        .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+        .form-section { background: theme('colors.white'); padding: 2rem; border-radius: 1.5rem; border: 1px solid theme('colors.base.200'); margin-bottom: 1.5rem; }
+        .dark .form-section { background: theme('colors.base.900' / 40%); border-color: theme('colors.base.800'); }
+        
+        @media print {
+            body * { visibility: hidden; }
+            #print-area, #print-area * { visibility: visible; }
+            #print-area { position: absolute; left: 0; top: 0; width: 100%; background: white !important; color: black !important; }
+        }
+    </style>
+
+</head>
+<body class="bg-base-50 dark:bg-base-950 text-base-900 dark:text-base-100 font-sans min-h-screen flex flex-col transition-colors duration-300">
+
+    <header class="border-b border-base-200 dark:border-base-800"><div class="max-w-6xl mx-auto p-4 flex flex-wrap items-center gap-5"><a class="font-bold text-xl" href="index.html">BANCA CRIATIVA.</a><a href="ferramentas.html">Ferramentas</a><a href="estudio.html">Estúdio</a><a href="revista.html">Revista</a><a href="biblioteca.html">Biblioteca</a><button class="theme-toggle" aria-label="Alternar tema">Tema</button></div></header>
+
+    <main class="flex-1 w-full relative z-10" id="main-scroll">
+        <div id="app-view"><h1 class="p-6 text-3xl font-bold">Manipulador de PDF</h1><p class="px-6">Carregando ferramenta de processamento local.</p></div>
+    </main>
+
+    <footer class="p-6 border-t border-base-200 dark:border-base-800"><a href="privacidade.html">Privacidade</a> · Banca Criativa — Recife</footer>
+
+    <div id="toast-container" class="fixed bottom-6 right-6 z-50 flex flex-col gap-3 pointer-events-none"></div>
+    
+    <!-- Renderizadores ocultos -->
+    <div id="print-area" class="hidden"></div>
+    <div id="zine-export-area" style="position: absolute; left: -9999px; top: 0; pointer-events: none;"></div>
+
+    <script src="assets/lab-core.js"></script><script src="assets/lab-pdf.js"></script>
+</body>
+</html>
