@@ -10,9 +10,9 @@ const PDFTool = {
         container.innerHTML = `
             <div class="max-w-6xl mx-auto px-6 py-12 animate-fade-in" id="pdf-toolkit">
                 <div class="mb-10">
-                    <a href="#home" class="inline-flex items-center text-sm font-medium text-base-500 hover:text-base-900 dark:hover:text-base-50 mb-6 transition-colors"><i data-lucide="arrow-left" class="w-4 h-4 mr-2"></i> Explorar Ferramentas</a>
+                    <a href="ferramentas.html" class="inline-flex items-center text-sm font-medium text-base-500 hover:text-base-900 dark:hover:text-base-50 mb-6 transition-colors"><i data-lucide="arrow-left" class="w-4 h-4 mr-2"></i> Explorar Ferramentas</a>
                     <h1 class="text-3xl font-bold mb-2">PDF Toolkit</h1>
-                    <p class="text-base-500 text-sm max-w-xl">Edite estruturalmente, junte, divida, organize páginas ou converta arquivos 100% no seu navegador, sem limites.</p>
+                    <p class="text-base-500 text-sm max-w-xl">Edite estruturalmente, junte, divida, organize páginas ou converta arquivos no seu navegador. Limites de tamanho e memória se aplicam.</p>
                 </div>
                 <div id="pdf-dynamic-view"></div>
             </div>
@@ -119,6 +119,8 @@ const PDFTool = {
                             </div>
                         </div>
 
+                        <div class="flex flex-wrap gap-2 mb-3"><button id="lab-act-prev" class="btn-secondary">Mover para trás</button><button id="lab-act-next" class="btn-secondary">Mover para frente</button><button id="lab-act-preview" class="btn-secondary">Prévia da selecionada</button></div>
+                        <label class="block text-sm">Marca-d'água opcional<input id="lab-watermark" class="input-premium" maxlength="80"></label><label class="block text-sm"><input id="lab-number" type="checkbox"> Numerar páginas na exportação</label><iframe id="lab-preview" title="Prévia do PDF selecionado" class="hidden w-full h-96 border rounded mb-3"></iframe><p class="text-xs mb-3">A prévia usa o visualizador PDF do navegador. A exportação preserva os originais. Não reduz automaticamente a qualidade das imagens.</p>
                         <!-- Page Grid -->
                         <div id="lab-pages-grid" class="flex-1 flex flex-wrap content-start gap-4 overflow-y-auto p-2">
                             ${this.state.pages.length === 0 ? `<div class="w-full h-full flex flex-col items-center justify-center opacity-40"><i data-lucide="file-dashed" class="w-12 h-12 mb-3"></i><p class="text-sm">Nenhum PDF adicionado.</p></div>` : ''}
@@ -176,9 +178,9 @@ const PDFTool = {
             try {
                 const { PDFDocument } = PDFLib;
                 for (const file of files) {
-                    const arrayBuffer = await file.arrayBuffer();
+                    if(file.size>50*1024*1024){ToastManager.show("Limite de 50 MB por arquivo.","error");continue}const arrayBuffer = await file.arrayBuffer();
                     const pdfDoc = await PDFDocument.load(arrayBuffer);
-                    const pageCount = pdfDoc.getPageCount();
+                    const pageCount = pdfDoc.getPageCount();if(this.state.pages.length+pageCount>500){ToastManager.show("Limite de 500 páginas no espaço de trabalho.","error");continue}
                     const fileId = 'file_' + Date.now() + '_' + Math.random().toString(36).substr(2, 5);
                     
                     this.state.files.push({ id: fileId, name: file.name, doc: pdfDoc });
@@ -223,6 +225,8 @@ const PDFTool = {
             this.updateLabUI();
         });
 
+        const move=delta=>{const ps=this.state.pages;if(delta<0){for(let i=1;i<ps.length;i++){if(ps[i].selected&&!ps[i-1].selected)[ps[i],ps[i-1]]=[ps[i-1],ps[i]]}}else{for(let i=ps.length-2;i>=0;i--){if(ps[i].selected&&!ps[i+1].selected)[ps[i],ps[i+1]]=[ps[i+1],ps[i]]}}this.updateLabUI()};
+        el('lab-act-prev').onclick=()=>move(-1);el('lab-act-next').onclick=()=>move(1);el('lab-act-preview').onclick=async()=>{const p=this.state.pages.find(p=>p.selected);if(!p)return ToastManager.show('Selecione uma página.','error');try{const doc=await PDFLib.PDFDocument.create(),source=this.state.files.find(f=>f.id===p.fileId).doc,[page]=await doc.copyPages(source,[p.originalIndex]);page.setRotation(PDFLib.degrees(page.getRotation().angle+p.rotation));doc.addPage(page);if(this.previewURL)URL.revokeObjectURL(this.previewURL);this.previewURL=URL.createObjectURL(new Blob([await doc.save()],{type:'application/pdf'}));const frame=el('lab-preview');frame.src=this.previewURL;frame.classList.remove('hidden')}catch(e){ToastManager.show('Falha ao gerar a prévia.','error')}};
         // Exports
         el('lab-btn-export').addEventListener('click', () => this.exportLabPDF(this.state.pages));
         el('lab-btn-export-sel').addEventListener('click', () => this.exportLabPDF(this.state.pages.filter(p => p.selected)));
@@ -231,10 +235,11 @@ const PDFTool = {
     updateLabUI() {
         const el = id => document.getElementById(id);
         
+        const escapeHTML=s=>String(s).replace(/[&<>"\x27]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","\x27":"&#39;"}[c]));
         // 1. Render Files Sidebar
         el('lab-files-list').innerHTML = this.state.files.map((f, i) => `
             <div class="flex items-center justify-between bg-white dark:bg-base-900 border border-base-200 dark:border-base-800 p-2 rounded-lg">
-                <div class="flex items-center gap-2 overflow-hidden"><div class="w-6 h-6 bg-base-100 rounded text-[10px] font-bold flex items-center justify-center shrink-0">${i+1}</div><span class="text-xs truncate font-medium">${f.name}</span></div>
+                <div class="flex items-center gap-2 overflow-hidden"><div class="w-6 h-6 bg-base-100 rounded text-[10px] font-bold flex items-center justify-center shrink-0">${i+1}</div><span class="text-xs truncate font-medium">${escapeHTML(f.name)}</span></div>
             </div>
         `).join('');
 
@@ -255,7 +260,7 @@ const PDFTool = {
                     <div class="relative w-[100px] h-[141px] flex-shrink-0 cursor-pointer group select-none transition-transform hover:-translate-y-1" onclick="window.margemPdfTogglePage('${p.id}')">
                         <div class="absolute inset-0 bg-white dark:bg-base-900 border-2 rounded-lg flex flex-col items-center justify-center p-2 text-center shadow-sm transition-all overflow-hidden ${isSel ? 'border-blue-500 shadow-md ring-2 ring-blue-500/20' : 'border-base-200 dark:border-base-700'}" style="${rotStyle}">
                             <i data-lucide="file" class="w-6 h-6 text-base-300 mb-1"></i>
-                            <span class="text-[9px] font-bold truncate w-full text-base-700 dark:text-base-300">${file.name}</span>
+                            <span class="text-[9px] font-bold truncate w-full text-base-700 dark:text-base-300">${escapeHTML(file.name)}</span>
                             <span class="text-[9px] text-base-500">Pág ${p.originalIndex + 1}</span>
                         </div>
                         ${isSel ? `<div class="absolute -top-2 -right-2 bg-blue-500 text-white rounded-full p-0.5 shadow-sm z-10"><i data-lucide="check" class="w-3 h-3"></i></div>` : ''}
@@ -277,7 +282,7 @@ const PDFTool = {
         
         el('lab-sel-count').innerText = `${selCount} selecionadas`;
         
-        const actBtns = ['lab-act-rotate', 'lab-act-dup', 'lab-act-del'];
+        const actBtns = ['lab-act-rotate', 'lab-act-dup', 'lab-act-del','lab-act-prev','lab-act-next','lab-act-preview'];
         actBtns.forEach(id => el(id).disabled = selCount === 0);
 
         el('lab-btn-export').innerHTML = `<i data-lucide="download" class="w-4 h-4"></i> Exportar Tudo (${total})`;
@@ -306,7 +311,7 @@ const PDFTool = {
 
         try {
             const { PDFDocument, degrees } = PDFLib;
-            const newPdf = await PDFDocument.create();
+            const newPdf = await PDFDocument.create();const mark=document.getElementById("lab-watermark").value.trim().replace(/[^\x20-\x7e\xa0-\xff]/g,"?"),numbers=document.getElementById("lab-number").checked,font=mark||numbers?await newPdf.embedFont(PDFLib.StandardFonts.Helvetica):null;let count=0;
 
             for (const p of pagesArray) {
                 const sourcePdf = this.state.files.find(f => f.id === p.fileId).doc;
@@ -316,13 +321,13 @@ const PDFTool = {
                     const currentRot = copiedPage.getRotation().angle;
                     copiedPage.setRotation(degrees(currentRot + p.rotation));
                 }
-                newPdf.addPage(copiedPage);
+                count++;const {width,height}=copiedPage.getSize();if(mark){const s=Math.min(32,(width-30)/Math.max(1,font.widthOfTextAtSize(mark,1)));if(s>0)copiedPage.drawText(mark,{x:(width-font.widthOfTextAtSize(mark,s))/2,y:height/2,size:s,font,color:PDFLib.rgb(.45,.45,.45),opacity:.23})}if(numbers){const t=String(count);copiedPage.drawText(t,{x:Math.max(2,width-font.widthOfTextAtSize(t,10)-15),y:15,size:10,font,color:PDFLib.rgb(.2,.2,.2)})}newPdf.addPage(copiedPage);
             }
 
-            const pdfBytes = await newPdf.save();
+            const pdfBytes = await newPdf.save({useObjectStreams:true});
             const blob = new Blob([pdfBytes], { type: 'application/pdf' });
             const link = document.createElement('a'); link.href = URL.createObjectURL(blob);
-            link.download = `Banca Criativa-Workspace-${Date.now()}.pdf`; link.click();
+            link.download = `Banca Criativa-Workspace-${Date.now()}.pdf`; link.click();setTimeout(()=>URL.revokeObjectURL(link.href),20000);
             ToastManager.show('PDF gerado com sucesso!', 'success');
         } catch(err) {
             console.error(err); ToastManager.show('Erro ao exportar PDF.', 'error');
@@ -345,7 +350,7 @@ const PDFTool = {
             el('img-input-files').value = '';
         });
 
-        el('img-btn-clear').addEventListener('click', () => { this.state.imgFiles = []; this.updateImgUI(); });
+        el('img-btn-clear').addEventListener('click', () => { this.state.imgFiles.forEach(i=>URL.revokeObjectURL(i.url));this.state.imgFiles = []; this.updateImgUI(); });
         
         el('img-btn-export').addEventListener('click', async () => {
             if(this.state.imgFiles.length === 0) return;
@@ -392,7 +397,7 @@ const PDFTool = {
             </div>
         `).join('');
         
-        window.margemImgDel = (id) => { this.state.imgFiles = this.state.imgFiles.filter(i => i.id !== id); this.updateImgUI(); };
+        window.margemImgDel = (id) => { this.state.imgFiles = this.state.imgFiles.filter(i => {if(String(i.id)===String(id)){URL.revokeObjectURL(i.url);return false}return true}); this.updateImgUI(); };
         
         document.getElementById('img-btn-export').disabled = this.state.imgFiles.length === 0;
         window.lucide?.createIcons();
