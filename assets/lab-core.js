@@ -72,7 +72,6 @@ const toolsData = [
 ;document.addEventListener('DOMContentLoaded',()=>{
   const page=location.pathname.split('/').pop(),title=document.querySelector('#app-view h1')?.textContent;
   if(title&&/^lab-[a-z-]+\.html$/.test(page)){try{const history=JSON.parse(localStorage.getItem('banca-recent'))||[];localStorage.setItem('banca-recent',JSON.stringify([{url:page,title},...history.filter(x=>x.url!==page)].slice(0,6)))}catch{}}
-  const s=document.createElement('script');s.src='assets/experience.js';document.head.append(s);
+  const load=(url,next)=>{const s=document.createElement('script');s.src=url;s.onload=next;s.onerror=next;document.head.append(s)};load('assets/institutional.js',()=>load('assets/experience.js',()=>{}));
 });
 
-;document.addEventListener('DOMContentLoaded',()=>{const s=document.createElement('script');s.src='assets/institutional.js';document.head.append(s)});
