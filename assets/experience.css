@@ -1,3 +1,4 @@
+@import url("./institutional.css");
 
 /* BANCA / interaction and motion layer. Shared by portal and lab. */
 :root{--bc-orange:#F34B26;--bc-ink:#171717;--bc-paper:#F5EFE3;--bc-motion:cubic-bezier(.22,1,.36,1);--bc-stroke:#17171728;--bc-surface:#fffaf2;--bc-text:#171717}
@@ -104,3 +105,14 @@ html[data-theme=dark],html.dark{--bc-stroke:#f5efe32b;--bc-surface:#242424;--bc-
 .bc-portal .dark article>a.bc-action:not(.button):hover{background:var(--bc-paper);color:var(--bc-ink)}
 .bc-lab header .bc-lab-search{margin-left:auto;border:1px solid var(--bc-stroke);border-radius:8px;padding:8px 12px}
 .bc-lab header .bc-lab-search:hover{background:var(--bc-orange);color:var(--bc-ink)}
+
+.bc-portal .bc-footer a:hover{background:none;color:#ff997d}
+.bc-portal .bc-footer-cta a:hover{background:#F5EFE3;color:#171717!important}
+.bc-portal .bc-consent button:hover,.bc-portal .bc-cookie-dialog button:hover{transform:none;box-shadow:none}
+.bc-portal .bc-photo img:not([src]){display:none}
+.bc-portal .bc-work[hidden]{display:none!important}
+.bc-portfolio-filter{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 20px}
+.bc-portfolio-filter button{background:transparent;color:inherit;border:1px solid var(--line);padding:10px 17px;min-height:44px}
+.bc-portfolio-filter button[aria-pressed=true]{background:#F34B26;color:#171717;border-color:#F34B26}
+.bc-portal .ed-intro>.bc-photo{max-height:300px;aspect-ratio:3/1;margin-top:24px}
+.bc-portal .bc-cookie-dialog input[type=checkbox]{display:inline-block}
