@@ -103,3 +103,14 @@
 .campaign-visual img{height:auto;width:140px;max-width:100%;display:block;box-shadow:9px 12px 0 #17171755;border:1px solid #f5efe3aa;transform:rotate(-3deg);transition:transform .35s}
 .bc-work:hover .campaign-visual img{transform:rotate(0)}
 @media(prefers-reduced-motion:reduce){.campaign-visual img{transition:none}}
+
+/* Keep intrinsic content from widening portfolio columns on tablet. */
+.bc-work-grid,.bc-photo-strip{min-width:0;max-width:100%}
+.bc-photo-strip{grid-template-columns:repeat(3,minmax(0,1fr))}
+.bc-photo-strip>*{min-width:0;max-width:100%}
+.bc-photo-placeholder{min-width:0;width:100%;overflow-wrap:anywhere}
+.bc-photo-placeholder button{max-width:100%;white-space:normal}
+.bc-work-body,.bc-work-visual,.bc-screen{min-width:0;max-width:100%;overflow-wrap:anywhere}
+.bc-work-body a{max-width:100%;white-space:normal}
+@media(max-width:900px){.bc-photo-strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.bc-photo-strip{grid-template-columns:minmax(0,1fr)}}
