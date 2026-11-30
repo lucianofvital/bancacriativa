@@ -22,21 +22,20 @@ const ctx=await browser.newContext({viewport:{width:1440,height:900},reducedMoti
 const page=await ctx.newPage();
 page.on('pageerror',e=>localErrors.push(e.message));
 page.on('response',r=>{if(r.url().startsWith(base)&&r.status()>=400)localErrors.push('HTTP '+r.status()+' '+r.url())});
-await page.route('https://images.pexels.com/**',r=>r.fulfill({contentType:'image/svg+xml',body:'<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><rect width="100" height="100" fill="#F34B26"/></svg>'}));
+const externalPhotoRequests=[];page.on('request',r=>{if(r.url().startsWith('https://images.pexels.com/'))externalPhotoRequests.push(r.url())});
 async function go(file){await page.goto(base+file);await page.waitForSelector('.bc-footer');await page.waitForSelector('.bc-portal,.bc-lab');}
 await go('index.html');
 assert.equal(await page.locator('.bc-brand-lockup img').first().getAttribute('src'),'assets/banca-logo.svg');
 assert.equal(await page.locator('.bc-consent').isVisible(),true);
-assert.equal(await page.locator('.bc-photo img[src]').count(),0);
+assert.ok(await page.locator('.bc-photo img[src^="assets/stock/"]').count()>=2);
 await page.locator('.bc-consent [data-choice=essential]').click();
 assert.equal(await page.locator('.bc-consent').isVisible(),false);
 await page.locator('footer [data-cookie-settings]').click();
-await page.locator('.bc-cookie-dialog [name=media]').check();
+assert.equal(await page.locator('.bc-cookie-dialog').isVisible(),true);
 await page.locator('.bc-cookie-dialog [data-save]').click();
-await page.waitForSelector('.bc-photo img[src]');
-await page.locator('footer [data-cookie-settings]').click();
-await page.locator('.bc-cookie-dialog [data-reject]').click();
-assert.equal(await page.locator('.bc-photo img[src]').count(),0);
+assert.equal(await page.locator('.bc-cookie-dialog').isVisible(),false);
+assert.ok(await page.locator('.bc-photo img[src^="assets/stock/"]').count()>=2);
+assert.equal(externalPhotoRequests.length,0);
 await page.keyboard.press('Control+k');
 await page.locator('#command-search').fill('calendário');
 await page.waitForSelector('.command-results a[href="calendario.html"]');

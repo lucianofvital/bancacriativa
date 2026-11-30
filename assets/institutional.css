@@ -114,3 +114,24 @@
 .bc-work-body a{max-width:100%;white-space:normal}
 @media(max-width:900px){.bc-photo-strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.bc-photo-strip{grid-template-columns:minmax(0,1fr)}}
+
+/* Local photography and an editorial collage with independent depth planes. */
+.bc-local-photo img{display:block!important}
+.bc-portal .bc-local-photo{background:#242424}
+.bc-portal .bc-photo-hero{min-height:clamp(340px,43vw,520px);overflow:visible}
+.bc-photo-hero .bc-hero-photo{position:absolute;inset:8% -2% auto auto;width:79%;height:78%;object-fit:cover;filter:saturate(.8) contrast(1.05);transform:rotate(4deg);border:6px solid #F5EFE3;box-shadow:12px 14px 0 #17171777;z-index:-1}
+.bc-portal .bc-photo-hero .art-sheet{width:64%;max-height:360px;justify-self:start;margin-left:4%;box-shadow:8px 10px 0 #F5EFE3;transform:rotate(-7deg)}
+.bc-portal .bc-photo-hero .art-sheet strong{font-size:clamp(40px,5vw,78px)}
+.bc-portal .bc-photo-hero .art-ticket{right:0;bottom:9%;width:47%}
+.bc-portal .bc-photo-hero .art-index{top:0;right:0;z-index:4;background:#171717;padding:6px}
+.bc-portal .bc-photo-hero .bc-orbit{top:16%;right:0;width:70px;height:70px}
+.bc-portal .bc-photo-hero .bc-orbit .bc-icon{width:35px;height:35px}
+.bc-portal .bc-service-banner{width:100%;min-height:170px;max-height:250px;aspect-ratio:5/1;margin:0 0 20px}
+.bc-portal .bc-service-banner img{object-position:center 48%}
+.bc-portal .bc-service-banner::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#17171755,transparent);pointer-events:none;z-index:1}
+.bc-portal .service-card{border-radius:8px;gap:12px}
+.bc-portal .service-card>a:not(.text-link){border:0!important;padding:0!important;min-height:38px}
+.bc-portal .service-card .text-link{margin-top:auto;width:100%;justify-content:space-between}
+.bc-portal .bc-consent-actions button[data-choice=essential],.bc-portal .bc-cookie-dialog [data-save]{background:#F34B26;color:#171717;border-color:#F34B26}
+.bc-portal .bc-consent-actions button[data-settings]{grid-column:auto}
+@media(max-width:600px){.bc-portal .bc-photo-hero{min-height:290px;max-width:100%}.bc-portal .bc-photo-hero .art-sheet{max-height:245px;width:65%}.bc-portal .bc-photo-hero .art-sheet strong{font-size:clamp(39px,11vw,58px)}.bc-portal .bc-photo-hero .art-ticket{width:49%;bottom:4%}.bc-portal .bc-photo-hero .bc-orbit{width:52px;height:52px}.bc-portal .bc-photo-hero .bc-orbit .bc-icon{width:27px;height:27px}.bc-portal .bc-service-banner{aspect-ratio:2/1;min-height:150px}.bc-portal .bc-consent-actions{grid-template-columns:1fr}.bc-portal .bc-consent-actions button[data-settings]{grid-column:auto}}
