@@ -8,18 +8,24 @@ permissions:
 jobs:
   browser:
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: npm install --no-save --no-package-lock playwright@1.51.1
+      - run: npm install --no-save --no-package-lock playwright@1.51.1 pdf-lib@1.17.1
       - run: npx playwright install --with-deps chromium
       - run: |
           python3 -m http.server 4173 > /tmp/banca-server.log 2>&1 &
           for i in {1..15}; do curl -fsS http://127.0.0.1:4173/ > /dev/null && break; sleep 1; done
           node tests/experience.mjs
+      - name: Validar arquivos exportados
+        if: always()
+        run: |
+          python3 -m http.server 4174 > /tmp/banca-exports.log 2>&1 &
+          for i in {1..15}; do curl -fsS http://127.0.0.1:4174/ > /dev/null && break; sleep 1; done
+          BANCA_PORT=4174 node tests/exports.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
