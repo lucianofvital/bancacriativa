@@ -1,0 +1,26 @@
+import { chromium } from 'playwright';
+import fs from 'node:fs/promises';
+const browser=await chromium.launch({headless:true});
+const ctx=await browser.newContext({viewport:{width:1280,height:800},deviceScaleFactor:1,reducedMotion:'reduce'});
+await ctx.addInitScript(()=>{try{localStorage.setItem('banca-privacy-v2',JSON.stringify({version:2,essential:true}))}catch{}});
+const p=await ctx.newPage();
+const base='http://127.0.0.1:4173/';
+const source='http://127.0.0.1:4175/';
+await ctx.route('**/*',r=>{const u=r.request().url();return u.startsWith(base)||u.startsWith(source)||u.startsWith('data:')||u.startsWith('blob:')?r.continue():r.abort()});
+await fs.mkdir('assets/portfolio',{recursive:true});
+async function capture(url,selector,file){const res=await p.goto(url,{waitUntil:'networkidle',timeout:30000});if(!res?.ok())throw Error('Página não encontrada: '+url);await p.waitForSelector(selector,{timeout:12000});await p.evaluate(async()=>{await document.fonts.ready;await Promise.all([...document.images].filter(i=>i.getBoundingClientRect().top<innerHeight).map(i=>i.decode().catch(()=>{})))});await p.screenshot({path:file,type:'jpeg',quality:85,animations:'disabled'});}
+await capture(base+'index.html','.bc-portal','assets/portfolio/banca-web.jpg');
+await p.goto(base+'demonstracoes.html',{waitUntil:'networkidle'});
+await p.waitForSelector('#alimentacao');
+await p.locator('#alimentacao').scrollIntoViewIfNeeded();
+await p.locator('#alimentacao').screenshot({path:'assets/portfolio/site-vitrine-demo.jpg',type:'jpeg',quality:85,animations:'disabled'});
+await capture(source+'index.html','#nav a, #nav button','assets/portfolio/marginalia-web.jpg');
+let html=await fs.readFile('portfolio.html','utf8');
+const replace=(key,img,alt)=>{const re=new RegExp('<div class="bc-work-visual'+key+'"[^>]*>[\\s\\S]*?<div class="bc-work-body">');if(!re.test(html))return;html=html.replace(re,'<div class="bc-work-visual bc-real-shot"><img src="assets/portfolio/'+img+'" alt="'+alt+'" loading="lazy" decoding="async"><span>Captura real da interface</span></div><div class="bc-work-body">')};
+replace('','banca-web.jpg','Captura da página inicial da Banca Criativa');
+replace(' marginalia','marginalia-web.jpg','Captura do aplicativo Marginalia em sessão de visitante');
+replace(' demo','site-vitrine-demo.jpg','Captura da demonstração fictícia Mesa da Rua');
+html=html.replace('Conheça o projeto no repositório original.','Conheça o aplicativo de escrita e poesia em funcionamento.').replace('href="https://github.com/lucianofvital/marginalia"','href="https://lucianofvital.github.io/marginalia/"').replace('As peças de campanha são prévias reduzidas das artes originais; as capas de sites são composições conceituais, não screenshots.','As peças de campanha são prévias reduzidas das artes originais. Os projetos digitais são apresentados com capturas reais das interfaces em navegador; as demonstrações não representam clientes.');
+await fs.writeFile('portfolio.html',html);
+await browser.close();
+console.log('Capturas reais registradas e portfólio atualizado.');
