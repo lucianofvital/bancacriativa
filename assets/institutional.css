@@ -97,3 +97,9 @@
 .bc-portal .bc-work-body>a.bc-action{min-height:44px}
 .bc-portal .bc-portfolio-intro .button:hover{box-shadow:0 4px 0 #f5efe355}
 @media(max-width:360px){.bc-brand-lockup .bc-brand-name{font-size:15px}.bc-brand-lockup{gap:5px}.bc-footer-grid{grid-template-columns:1fr}.bc-footer-grid>div:first-child{grid-column:auto}}
+
+.bc-work-visual.campaign-visual{min-height:260px;aspect-ratio:auto;padding:24px;background:#171717}
+.bc-work-visual.campaign-orange{background:#F34B26}
+.campaign-visual img{height:auto;width:140px;max-width:100%;display:block;box-shadow:9px 12px 0 #17171755;border:1px solid #f5efe3aa;transform:rotate(-3deg);transition:transform .35s}
+.bc-work:hover .campaign-visual img{transform:rotate(0)}
+@media(prefers-reduced-motion:reduce){.campaign-visual img{transition:none}}
