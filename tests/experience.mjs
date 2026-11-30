@@ -12,7 +12,7 @@ for(const name of fs.readdirSync('.').filter(x=>x.endsWith('.html'))){
  for(const match of html.matchAll(/\b(?:href|src)=["']([^"']+)["']/g)){
   const raw=match[1];
   if(/^(?:https?:|\/\/|mailto:|tel:|data:|blob:|#|javascript:)/i.test(raw))continue;
-  const rel=raw.split(/[?#]/)[0];if(!rel||rel==='./')continue;
+  const rel=raw.split(/[?#]/)[0].replace(/^\/bancacriativa\//,'');if(!rel||rel==='./')continue;
   if(!fs.existsSync(path.resolve(rel)))broken.add(name+' → '+rel);
  }
 }
