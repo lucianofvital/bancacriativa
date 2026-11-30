@@ -5,14 +5,14 @@ const AppState = { currentRoute: '' };
 
 const ThemeManager = {
     init() {
-        const isDark = localStorage.getItem('banca_theme') !== 'light';
+        let isDark=false;try{isDark=(JSON.parse(localStorage.getItem('banca-theme'))||localStorage.getItem('banca_theme')||'light')==='dark'}catch{}
         this.setTheme(isDark);
         document.querySelectorAll('.theme-toggle').forEach(btn => btn.addEventListener('click', () => this.toggle()));
     },
     toggle() { this.setTheme(!document.documentElement.classList.contains('dark')); },
     setTheme(isDark) {
-        if(isDark) { document.documentElement.classList.add('dark'); localStorage.setItem('banca_theme', 'dark'); } 
-        else { document.documentElement.classList.remove('dark'); localStorage.setItem('banca_theme', 'light'); }
+        if(isDark) { document.documentElement.classList.add('dark'); try{localStorage.setItem('banca_theme','dark');localStorage.setItem('banca-theme',JSON.stringify('dark'))}catch{} } 
+        else { document.documentElement.classList.remove('dark'); try{localStorage.setItem('banca_theme','light');localStorage.setItem('banca-theme',JSON.stringify('light'))}catch{} }
     }
 };
 
@@ -26,7 +26,7 @@ const ToastManager = {
             info: 'bg-base-800 text-white'
         };
         toast.className = `flex items-center px-4 py-3 rounded-xl shadow-lg transition-all duration-300 translate-y-10 opacity-0 pointer-events-auto ${colors[type]}`;
-        toast.textContent = msg;
+        toast.textContent = msg;toast.setAttribute('role',type==='error'?'alert':'status');
         container.appendChild(toast);
         requestAnimationFrame(() => toast.classList.remove('translate-y-10', 'opacity-0'));
         setTimeout(() => { toast.classList.add('translate-y-10', 'opacity-0'); setTimeout(() => toast.remove(), 300); }, 3000);
