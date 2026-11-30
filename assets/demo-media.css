@@ -1,1 +1,4 @@
-/* Fotografias locais serão registradas pelo fluxo de importação. O layout possui fundo gráfico independente. */
+.demo-beauty{--demo-image:url('./stock/demo-beauty.webp');--demo-size:cover;--demo-mark-opacity:0}
+.demo-food{--demo-image:url('./stock/demo-food.webp');--demo-size:cover;--demo-mark-opacity:0}
+.demo-repair{--demo-image:url('./stock/demo-repair.webp');--demo-size:cover;--demo-mark-opacity:0}
+.demo-shop{--demo-image:url('./stock/demo-shop.webp');--demo-size:cover;--demo-mark-opacity:0}
